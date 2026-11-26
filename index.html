@@ -1226,6 +1226,7 @@
         <button class="nav-btn" onclick="scrollToId('premier')">ПТК Premier & Сертификаты</button>
         <button class="nav-btn" onclick="scrollToId('projects')">64 Объекта</button>
         <button class="nav-btn" onclick="scrollToId('contacts')">Контакты</button>
+        <button class="nav-btn" onclick="openEmailModal()" style="background:#0284c7; color:#ffffff; font-weight:700; border-color:#0369a1; display:inline-flex; align-items:center; gap:6px;">✉️ Написать на sales@ae-automation.kz</button>
         <a href="https://wa.me/77003385088" target="_blank" class="nav-btn" style="background:#22c55e; color:#ffffff; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px; border-color:#16a34a;">💬 WhatsApp</a>
       </div>
     </header>
@@ -1771,11 +1772,88 @@
         <div class="contact-badge">
           💬 <a href="https://wa.me/77003385088" target="_blank" style="color:#16a34a; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">WhatsApp: +7 700 338 50 88</a> · 📞 <a href="tel:+77272243162" style="color:var(--text-muted); text-decoration:none;">+7 (727) 224-31-62</a>
         </div>
+        <div class="contact-badge" style="background:#e0f2fe; border-color:#bae6fd;">
+          ✉️ <strong>Отдел продаж (запрос КП):</strong>&nbsp;
+          <a href="mailto:sales@ae-automation.kz" style="color:var(--brand-blue-dark); font-weight:700; text-decoration:none;">sales@ae-automation.kz</a>
+          <button onclick="openEmailModal()" class="btn btn-sm btn-primary" style="margin-left:auto; padding:4px 10px; font-size:11px; background:var(--brand-blue); color:#fff; border-radius:6px; cursor:pointer; border:none; font-weight:600;">Написать письмо ↗</button>
+        </div>
         <div class="contact-badge">
-          ✉️ <a href="mailto:office@ae-automation.kz" style="color:inherit;">office@ae-automation.kz</a> · 📸 <a href="https://instagram.com/automation_almaty" target="_blank" style="color:inherit;">@automation_almaty</a>
+          🏢 <strong>Канцелярия:</strong>&nbsp;<a href="mailto:office@ae-automation.kz" style="color:inherit;">office@ae-automation.kz</a> · 📸 <a href="https://instagram.com/automation_almaty" target="_blank" style="color:inherit;">@automation_almaty</a>
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- MODAL FOR EMAIL / SALES INQUIRY -->
+  <div class="modal-backdrop" id="emailModal" onclick="closeEmailModal(event)">
+    <div class="modal-window" style="max-width: 580px; padding: 28px;" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeEmailModal()">✕</button>
+      
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div style="width:44px; height:44px; border-radius:12px; background:var(--brand-blue-soft); color:var(--brand-blue); display:flex; align-items:center; justify-content:center; font-size:22px;">✉️</div>
+        <div>
+          <h3 style="font-size:20px; font-weight:800; color:var(--text-main); margin-bottom:2px;">Написать в отдел продаж</h3>
+          <div style="font-size:13px; color:var(--brand-blue); font-weight:600;">sales@ae-automation.kz</div>
+        </div>
+      </div>
+      
+      <p style="font-size:13px; color:var(--text-body); line-height:1.5; margin-bottom:16px;">
+        Оставьте запрос на расчет стоимости шкафов управления PREMIER, комплексных систем АСУТП, монтажных или пусконаладочных работ. Мы подготовим расчет и КП в течение 1 рабочего дня.
+      </p>
+
+      <form id="salesEmailForm" onsubmit="handleSendEmail(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Ваше имя *</label>
+            <input type="text" id="emailSenderName" required placeholder="Иван Петров" class="search-field" style="width:100%; border-radius:8px; padding:8px 12px; font-size:13px;">
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Компания / Объект</label>
+            <input type="text" id="emailSenderCompany" placeholder="ТОО / Предприятие" class="search-field" style="width:100%; border-radius:8px; padding:8px 12px; font-size:13px;">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Телефон / WhatsApp *</label>
+            <input type="tel" id="emailSenderPhone" required placeholder="+7 (700) 000-00-00" class="search-field" style="width:100%; border-radius:8px; padding:8px 12px; font-size:13px;">
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Ваш Email</label>
+            <input type="email" id="emailSenderMail" placeholder="name@company.kz" class="search-field" style="width:100%; border-radius:8px; padding:8px 12px; font-size:13px;">
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Тема обращения</label>
+          <select id="emailSubject" class="search-field" style="width:100%; border-radius:8px; padding:8px 12px; font-size:13px; background:#fff;">
+            <option value="Запрос КП на шкафы управления PREMIER">Запрос КП на шкафы управления PREMIER</option>
+            <option value="Запрос КП на комплексную систему АСУТП">Запрос КП на комплексную систему АСУТП</option>
+            <option value="Монтажные и пусконаладочные работы КИПиА">Монтажные и пусконаладочные работы КИПиА</option>
+            <option value="Услуги передвижной электролаборатории">Услуги передвижной электролаборатории</option>
+            <option value="Консультация главного инженера">Консультация главного инженера / Другое</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Описание задачи / состав оборудования</label>
+          <textarea id="emailMessage" rows="3" placeholder="Укажите параметры объекта, требования к шкафам или опишите задачу..." class="search-field" style="width:100%; border-radius:8px; padding:8px 12px; font-size:13px; resize:vertical; font-family:inherit;"></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-warm" style="flex:1; justify-content:center; padding:12px; font-weight:700; font-size:14px;">
+            📧 Сформировать и отправить письмо
+          </button>
+          <button type="button" onclick="copySalesEmail()" class="btn btn-secondary" style="padding:12px 16px; font-weight:600;">
+            📋 <span id="copyBtnText">Скопировать e-mail</span>
+          </button>
+        </div>
+      </form>
+
+      <div style="margin-top:14px; text-align:center; font-size:12px; color:var(--text-muted);">
+        Или напишите нам напрямую со своей почты: <a href="mailto:sales@ae-automation.kz?subject=Запрос%20коммерческого%20предложения" style="color:var(--brand-blue); font-weight:700;">sales@ae-automation.kz</a>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL FOR CERTIFICATES -->
@@ -3159,30 +3237,214 @@
 ];
 
     const kzCities = {
-      "г. Алматы": { x: 740, y: 460, name: "Алматы", count: 22 },
-      "Алматинская область": { x: 770, y: 440, name: "Алматинская обл.", count: 5 },
-      "г. Астана": { x: 530, y: 220, name: "Астана", count: 6 },
-      "г. Семей": { x: 810, y: 250, name: "Семей", count: 8 },
-      "г. Усть-Каменогорск": { x: 860, y: 260, name: "Усть-Каменогорск", count: 5 },
-      "г. Талдыкорган": { x: 770, y: 400, name: "Талдыкорган", count: 5 },
-      "г. Кокшетау": { x: 490, y: 150, name: "Кокшетау", count: 1 },
-      "г. Петропавловск": { x: 480, y: 90, name: "Петропавловск", count: 1 },
-      "г. Хромтау": { x: 260, y: 240, name: "Хромтау (Казхром)", count: 1 },
-      "г. Аксу": { x: 720, y: 180, name: "Аксу (Ферросплавы)", count: 1 },
-      "г. Костанай": { x: 380, y: 160, name: "Костанай", count: 1 },
-      "г. Жанатас": { x: 500, y: 450, name: "Жанатас (Казфосфат)", count: 2 },
-      "г. Кентау": { x: 470, y: 470, name: "Кентау", count: 1 },
-      "г. Аркалык": { x: 450, y: 260, name: "Аркалык", count: 2 },
-      "г. Алтай": { x: 890, y: 270, name: "Алтай (Казцинк)", count: 2 },
-      "г. Серебрянск": { x: 870, y: 280, name: "Серебрянск", count: 1 },
-      "г. Есиль": { x: 440, y: 210, name: "Есиль", count: 1 },
-      "г. Капчагай": { x: 750, y: 430, name: "Капчагай", count: 2 },
-      "г. Аягоз": { x: 810, y: 320, name: "Аягоз", count: 1 },
-      "г. Ушарал": { x: 820, y: 380, name: "Ушарал", count: 1 },
-      "г. Атбасар": { x: 470, y: 190, name: "Атбасар", count: 1 },
-      "г. Жезказган": { x: 460, y: 340, name: "Жезказган", count: 1 },
-      "Мангистауская область": { x: 120, y: 410, name: "Мангистау (Нефть)", count: 3 }
-    };
+  "г. Алматы": {
+    "x": 721.0,
+    "y": 432.2,
+    "name": "Алматы",
+    "count": 22,
+    "dx": 14,
+    "dy": 6,
+    "anchor": "start"
+  },
+  "Алматинская область": {
+    "x": 753.6,
+    "y": 422.5,
+    "name": "Алматинская обл.",
+    "count": 5,
+    "dx": 14,
+    "dy": 18,
+    "anchor": "start"
+  },
+  "г. Астана": {
+    "x": 599.4,
+    "y": 169.9,
+    "name": "Астана",
+    "count": 6,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Семей": {
+    "x": 794.7,
+    "y": 195.0,
+    "name": "Семей",
+    "count": 8,
+    "dx": -14,
+    "dy": -4,
+    "anchor": "end"
+  },
+  "г. Усть-Каменогорск": {
+    "x": 846.9,
+    "y": 210.2,
+    "name": "Усть-Каменогорск",
+    "count": 5,
+    "dx": -14,
+    "dy": -8,
+    "anchor": "end"
+  },
+  "г. Талдыкорган": {
+    "x": 752.9,
+    "y": 373.9,
+    "name": "Талдыкорган",
+    "count": 5,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Кокшетау": {
+    "x": 553.6,
+    "y": 99.8,
+    "name": "Кокшетау",
+    "count": 1,
+    "dx": 14,
+    "dy": -4,
+    "anchor": "start"
+  },
+  "г. Петропавловск": {
+    "x": 548.4,
+    "y": 47.3,
+    "name": "Петропавловск",
+    "count": 1,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Хромтау": {
+    "x": 310.7,
+    "y": 200.4,
+    "name": "Хромтау (Казхром)",
+    "count": 1,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Аксу": {
+    "x": 720.7,
+    "y": 141.3,
+    "name": "Аксу (Ферросплавы)",
+    "count": 1,
+    "dx": 14,
+    "dy": -4,
+    "anchor": "start"
+  },
+  "г. Костанай": {
+    "x": 426.1,
+    "y": 102.0,
+    "name": "Костанай",
+    "count": 1,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Жанатас": {
+    "x": 561.8,
+    "y": 421.9,
+    "name": "Жанатас (Казфосфат)",
+    "count": 2,
+    "dx": 14,
+    "dy": 14,
+    "anchor": "start"
+  },
+  "г. Кентау": {
+    "x": 534.4,
+    "y": 423.6,
+    "name": "Кентау",
+    "count": 1,
+    "dx": -14,
+    "dy": 14,
+    "anchor": "end"
+  },
+  "г. Аркалык": {
+    "x": 498.9,
+    "y": 200.4,
+    "name": "Аркалык",
+    "count": 2,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Алтай": {
+    "x": 884.1,
+    "y": 217.5,
+    "name": "Алтай (Казцинк)",
+    "count": 2,
+    "dx": 14,
+    "dy": -4,
+    "anchor": "start"
+  },
+  "г. Серебрянск": {
+    "x": 862.0,
+    "y": 219.2,
+    "name": "Серебрянск",
+    "count": 1,
+    "dx": 14,
+    "dy": 14,
+    "anchor": "start"
+  },
+  "г. Есиль": {
+    "x": 487.4,
+    "y": 144.0,
+    "name": "Есиль",
+    "count": 1,
+    "dx": -14,
+    "dy": -4,
+    "anchor": "end"
+  },
+  "г. Капчагай": {
+    "x": 724.1,
+    "y": 411.4,
+    "name": "Капчагай",
+    "count": 2,
+    "dx": 14,
+    "dy": -6,
+    "anchor": "start"
+  },
+  "г. Аягоз": {
+    "x": 798.7,
+    "y": 276.1,
+    "name": "Аягоз",
+    "count": 1,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Ушарал": {
+    "x": 809.8,
+    "y": 335.7,
+    "name": "Ушарал",
+    "count": 1,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "г. Атбасар": {
+    "x": 531.1,
+    "y": 149.0,
+    "name": "Атбасар",
+    "count": 1,
+    "dx": 14,
+    "dy": -4,
+    "anchor": "start"
+  },
+  "г. Жезказган": {
+    "x": 516.7,
+    "y": 282.2,
+    "name": "Жезказган",
+    "count": 1,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  },
+  "Мангистауская область": {
+    "x": 190.2,
+    "y": 400.9,
+    "name": "Мангистау (Нефть)",
+    "count": 3,
+    "dx": 14,
+    "dy": 4,
+    "anchor": "start"
+  }
+};
 
     const tourSteps = [
       {
@@ -3236,13 +3498,22 @@
         document.getElementById('mapHud').innerText = 'КАРТА КАЗАХСТАНА · 15 ГОРОДОВ · 64 ОБЪЕКТА';
 
         // Kazakhstan contour outline in light warm styling
+        // Real geographical contour of the Republic of Kazakhstan (Natural Earth 50m)
         const kzPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        kzPath.setAttribute('d', 'M 100,320 L 150,220 L 250,170 L 350,130 L 480,70 L 580,120 L 710,130 L 850,200 L 930,240 L 910,320 L 840,360 L 810,430 L 740,490 L 640,480 L 520,490 L 450,470 L 380,410 L 260,400 L 170,440 L 90,420 Z');
-        kzPath.setAttribute('fill', '#f1f5f9');
-        kzPath.setAttribute('stroke', '#cbd5e1');
-        kzPath.setAttribute('stroke-width', '2');
-        kzPath.setAttribute('stroke-dasharray', '6 3');
+        kzPath.setAttribute('d', 'M 588.3,465.6 L 583.2,468.3 L 580.3,472.7 L 576.5,471.3 L 569.4,479.8 L 548.5,492.9 L 546.6,494.9 L 544.8,500.2 L 535.9,511.1 L 535.6,519.5 L 532.1,519.6 L 524.0,513.3 L 525.4,506.1 L 521.5,500.5 L 496.6,502.3 L 494.3,501.1 L 489.6,474.0 L 478.8,473.7 L 480.8,441.0 L 474.2,444.8 L 467.4,430.4 L 462.4,426.9 L 454.3,417.0 L 444.0,422.5 L 416.6,419.9 L 389.6,424.4 L 371.2,402.0 L 367.8,394.5 L 313.4,356.0 L 256.2,374.6 L 256.2,496.3 L 246.7,498.3 L 244.2,497.2 L 231.3,475.0 L 215.1,462.8 L 205.4,464.0 L 191.4,469.0 L 179.0,481.2 L 178.3,470.5 L 181.7,459.7 L 181.3,448.7 L 179.0,446.7 L 174.1,447.4 L 172.1,445.1 L 165.8,445.0 L 159.5,435.5 L 152.4,435.0 L 152.5,424.7 L 147.3,415.9 L 142.1,401.2 L 131.0,396.8 L 129.3,392.3 L 130.3,388.3 L 132.7,386.9 L 142.7,386.7 L 149.8,391.0 L 157.9,390.0 L 152.7,387.1 L 147.1,380.7 L 146.0,377.0 L 151.4,370.4 L 155.1,362.6 L 177.5,361.0 L 188.2,363.8 L 194.6,363.4 L 185.2,355.4 L 193.2,334.9 L 191.6,325.5 L 194.0,319.1 L 191.7,312.9 L 188.3,309.6 L 178.7,308.4 L 171.1,313.8 L 168.3,311.4 L 162.4,310.3 L 159.5,307.1 L 149.8,304.5 L 136.6,312.0 L 133.0,312.1 L 121.1,321.5 L 109.2,324.1 L 109.5,327.7 L 107.8,326.8 L 106.0,328.5 L 106.6,330.1 L 92.8,322.5 L 90.6,319.7 L 90.8,316.9 L 92.7,315.9 L 98.9,317.9 L 100.6,315.6 L 91.5,297.5 L 83.0,284.6 L 67.8,281.5 L 63.6,283.6 L 59.2,276.7 L 59.8,270.8 L 58.5,267.3 L 49.6,261.3 L 48.4,255.9 L 50.5,248.3 L 57.8,236.8 L 52.7,229.7 L 53.2,225.2 L 56.9,213.6 L 62.6,208.6 L 64.4,199.6 L 68.3,195.3 L 72.8,196.1 L 86.7,213.4 L 88.9,214.4 L 96.1,211.0 L 98.0,208.2 L 93.2,188.4 L 97.2,188.7 L 108.6,180.4 L 112.5,172.7 L 119.7,171.1 L 130.5,164.9 L 141.3,151.3 L 149.5,154.1 L 153.5,159.8 L 159.3,159.5 L 168.2,153.2 L 172.9,152.0 L 175.4,152.9 L 180.7,159.6 L 197.7,159.5 L 215.5,174.2 L 221.7,182.8 L 222.8,189.3 L 224.7,190.9 L 226.8,186.8 L 224.5,177.3 L 226.6,175.1 L 242.6,186.6 L 249.8,189.3 L 257.9,185.0 L 259.9,180.7 L 267.7,174.9 L 270.5,176.2 L 279.2,173.4 L 282.9,174.3 L 288.7,179.2 L 293.4,178.0 L 297.5,172.5 L 309.1,173.4 L 320.7,185.6 L 333.3,188.1 L 334.9,189.3 L 334.9,192.3 L 341.3,189.4 L 344.5,182.2 L 346.8,180.5 L 351.9,185.3 L 354.9,186.2 L 366.4,185.6 L 376.3,180.1 L 380.6,167.9 L 380.0,164.8 L 375.7,160.9 L 355.8,153.9 L 354.1,149.9 L 346.2,144.6 L 354.9,138.2 L 360.3,137.4 L 367.5,131.2 L 362.7,120.0 L 368.7,110.1 L 389.3,111.1 L 391.7,109.0 L 390.2,105.6 L 382.3,101.6 L 372.1,99.7 L 371.3,98.1 L 372.7,94.4 L 379.5,91.9 L 378.2,90.0 L 373.2,91.0 L 367.2,88.6 L 370.2,84.2 L 370.8,77.3 L 372.8,75.4 L 375.1,74.4 L 388.3,77.8 L 390.7,76.0 L 400.9,75.6 L 413.7,72.6 L 416.3,70.4 L 430.8,68.2 L 444.4,63.3 L 448.6,64.4 L 454.8,62.9 L 458.3,64.8 L 459.9,64.0 L 461.7,59.0 L 467.0,55.4 L 472.1,55.6 L 476.7,53.1 L 483.5,53.9 L 526.4,43.7 L 528.3,41.2 L 527.5,37.6 L 534.6,36.1 L 544.6,30.0 L 556.1,31.1 L 571.3,37.5 L 578.1,33.6 L 583.7,32.8 L 587.5,38.7 L 593.6,56.2 L 592.9,64.0 L 590.7,67.4 L 591.5,69.0 L 596.9,70.8 L 611.8,69.2 L 615.8,65.3 L 620.3,72.0 L 621.6,78.0 L 624.7,76.2 L 624.2,73.1 L 625.5,71.6 L 631.9,72.5 L 638.9,77.5 L 648.6,74.0 L 649.6,74.7 L 648.9,78.4 L 642.7,82.3 L 640.6,85.8 L 640.2,89.4 L 642.9,94.4 L 648.1,90.1 L 652.9,88.7 L 660.7,90.1 L 663.8,93.1 L 666.1,87.8 L 674.5,81.8 L 679.4,81.8 L 683.1,79.6 L 686.6,77.1 L 687.9,73.1 L 693.6,72.3 L 719.0,61.4 L 714.9,71.3 L 709.7,71.0 L 711.1,75.3 L 741.7,100.3 L 777.3,159.2 L 788.8,183.0 L 790.6,183.5 L 791.0,180.8 L 794.0,178.4 L 798.5,177.3 L 799.1,169.4 L 805.4,165.8 L 808.6,166.2 L 810.5,169.2 L 814.1,169.2 L 812.9,176.6 L 819.9,177.0 L 821.6,184.1 L 844.4,184.5 L 850.4,179.1 L 856.1,178.9 L 859.2,175.9 L 863.6,175.7 L 876.6,183.0 L 881.8,191.4 L 883.6,199.1 L 885.0,200.7 L 891.3,202.0 L 899.8,206.6 L 900.1,212.2 L 905.2,221.4 L 926.2,225.3 L 937.2,216.1 L 938.4,218.8 L 935.8,221.6 L 936.1,223.2 L 940.2,225.6 L 944.4,232.3 L 949.6,234.7 L 951.6,239.0 L 945.5,238.2 L 940.1,240.2 L 938.4,243.8 L 938.1,251.9 L 934.4,257.4 L 916.7,262.2 L 911.7,277.8 L 914.6,299.7 L 910.8,306.0 L 905.2,306.9 L 895.3,313.7 L 892.6,309.0 L 878.2,309.1 L 857.7,301.2 L 856.3,302.0 L 855.1,309.2 L 840.5,354.7 L 840.7,357.2 L 847.1,360.4 L 847.3,364.7 L 845.1,370.3 L 839.4,367.2 L 832.3,369.1 L 828.8,366.9 L 826.7,362.8 L 808.1,370.1 L 790.4,374.2 L 786.3,378.3 L 789.1,381.1 L 794.8,380.8 L 799.8,383.9 L 797.6,385.8 L 797.0,389.3 L 797.0,404.3 L 803.6,422.0 L 804.7,426.6 L 803.9,430.4 L 806.6,435.4 L 805.8,437.3 L 802.8,436.5 L 797.8,439.3 L 797.6,441.6 L 801.1,444.9 L 794.7,447.4 L 793.6,449.5 L 792.7,453.1 L 794.9,466.1 L 793.8,467.6 L 787.4,460.2 L 776.4,457.8 L 769.7,448.2 L 764.4,448.2 L 756.4,445.2 L 727.8,443.6 L 722.3,441.6 L 711.7,443.4 L 696.9,442.8 L 692.3,446.9 L 686.3,446.1 L 674.2,441.4 L 660.7,432.8 L 654.9,434.3 L 646.2,440.6 L 643.2,454.2 L 644.8,460.3 L 617.8,448.8 L 606.4,446.6 L 595.2,449.6 L 590.0,456.1 L 587.1,462.6 L 588.3,465.6 Z');
+        kzPath.setAttribute('fill', '#f8fafc');
+        kzPath.setAttribute('stroke', '#0284c7');
+        kzPath.setAttribute('stroke-width', '1.8');
+        kzPath.setAttribute('stroke-linejoin', 'round');
+        kzPath.setAttribute('filter', 'drop-shadow(0 4px 12px rgba(15, 23, 42, 0.08))');
         svg.appendChild(kzPath);
+
+        // Subtle inner fill pattern / relief shade
+        const kzBg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        kzBg.setAttribute('d', 'M 588.3,465.6 L 583.2,468.3 L 580.3,472.7 L 576.5,471.3 L 569.4,479.8 L 548.5,492.9 L 546.6,494.9 L 544.8,500.2 L 535.9,511.1 L 535.6,519.5 L 532.1,519.6 L 524.0,513.3 L 525.4,506.1 L 521.5,500.5 L 496.6,502.3 L 494.3,501.1 L 489.6,474.0 L 478.8,473.7 L 480.8,441.0 L 474.2,444.8 L 467.4,430.4 L 462.4,426.9 L 454.3,417.0 L 444.0,422.5 L 416.6,419.9 L 389.6,424.4 L 371.2,402.0 L 367.8,394.5 L 313.4,356.0 L 256.2,374.6 L 256.2,496.3 L 246.7,498.3 L 244.2,497.2 L 231.3,475.0 L 215.1,462.8 L 205.4,464.0 L 191.4,469.0 L 179.0,481.2 L 178.3,470.5 L 181.7,459.7 L 181.3,448.7 L 179.0,446.7 L 174.1,447.4 L 172.1,445.1 L 165.8,445.0 L 159.5,435.5 L 152.4,435.0 L 152.5,424.7 L 147.3,415.9 L 142.1,401.2 L 131.0,396.8 L 129.3,392.3 L 130.3,388.3 L 132.7,386.9 L 142.7,386.7 L 149.8,391.0 L 157.9,390.0 L 152.7,387.1 L 147.1,380.7 L 146.0,377.0 L 151.4,370.4 L 155.1,362.6 L 177.5,361.0 L 188.2,363.8 L 194.6,363.4 L 185.2,355.4 L 193.2,334.9 L 191.6,325.5 L 194.0,319.1 L 191.7,312.9 L 188.3,309.6 L 178.7,308.4 L 171.1,313.8 L 168.3,311.4 L 162.4,310.3 L 159.5,307.1 L 149.8,304.5 L 136.6,312.0 L 133.0,312.1 L 121.1,321.5 L 109.2,324.1 L 109.5,327.7 L 107.8,326.8 L 106.0,328.5 L 106.6,330.1 L 92.8,322.5 L 90.6,319.7 L 90.8,316.9 L 92.7,315.9 L 98.9,317.9 L 100.6,315.6 L 91.5,297.5 L 83.0,284.6 L 67.8,281.5 L 63.6,283.6 L 59.2,276.7 L 59.8,270.8 L 58.5,267.3 L 49.6,261.3 L 48.4,255.9 L 50.5,248.3 L 57.8,236.8 L 52.7,229.7 L 53.2,225.2 L 56.9,213.6 L 62.6,208.6 L 64.4,199.6 L 68.3,195.3 L 72.8,196.1 L 86.7,213.4 L 88.9,214.4 L 96.1,211.0 L 98.0,208.2 L 93.2,188.4 L 97.2,188.7 L 108.6,180.4 L 112.5,172.7 L 119.7,171.1 L 130.5,164.9 L 141.3,151.3 L 149.5,154.1 L 153.5,159.8 L 159.3,159.5 L 168.2,153.2 L 172.9,152.0 L 175.4,152.9 L 180.7,159.6 L 197.7,159.5 L 215.5,174.2 L 221.7,182.8 L 222.8,189.3 L 224.7,190.9 L 226.8,186.8 L 224.5,177.3 L 226.6,175.1 L 242.6,186.6 L 249.8,189.3 L 257.9,185.0 L 259.9,180.7 L 267.7,174.9 L 270.5,176.2 L 279.2,173.4 L 282.9,174.3 L 288.7,179.2 L 293.4,178.0 L 297.5,172.5 L 309.1,173.4 L 320.7,185.6 L 333.3,188.1 L 334.9,189.3 L 334.9,192.3 L 341.3,189.4 L 344.5,182.2 L 346.8,180.5 L 351.9,185.3 L 354.9,186.2 L 366.4,185.6 L 376.3,180.1 L 380.6,167.9 L 380.0,164.8 L 375.7,160.9 L 355.8,153.9 L 354.1,149.9 L 346.2,144.6 L 354.9,138.2 L 360.3,137.4 L 367.5,131.2 L 362.7,120.0 L 368.7,110.1 L 389.3,111.1 L 391.7,109.0 L 390.2,105.6 L 382.3,101.6 L 372.1,99.7 L 371.3,98.1 L 372.7,94.4 L 379.5,91.9 L 378.2,90.0 L 373.2,91.0 L 367.2,88.6 L 370.2,84.2 L 370.8,77.3 L 372.8,75.4 L 375.1,74.4 L 388.3,77.8 L 390.7,76.0 L 400.9,75.6 L 413.7,72.6 L 416.3,70.4 L 430.8,68.2 L 444.4,63.3 L 448.6,64.4 L 454.8,62.9 L 458.3,64.8 L 459.9,64.0 L 461.7,59.0 L 467.0,55.4 L 472.1,55.6 L 476.7,53.1 L 483.5,53.9 L 526.4,43.7 L 528.3,41.2 L 527.5,37.6 L 534.6,36.1 L 544.6,30.0 L 556.1,31.1 L 571.3,37.5 L 578.1,33.6 L 583.7,32.8 L 587.5,38.7 L 593.6,56.2 L 592.9,64.0 L 590.7,67.4 L 591.5,69.0 L 596.9,70.8 L 611.8,69.2 L 615.8,65.3 L 620.3,72.0 L 621.6,78.0 L 624.7,76.2 L 624.2,73.1 L 625.5,71.6 L 631.9,72.5 L 638.9,77.5 L 648.6,74.0 L 649.6,74.7 L 648.9,78.4 L 642.7,82.3 L 640.6,85.8 L 640.2,89.4 L 642.9,94.4 L 648.1,90.1 L 652.9,88.7 L 660.7,90.1 L 663.8,93.1 L 666.1,87.8 L 674.5,81.8 L 679.4,81.8 L 683.1,79.6 L 686.6,77.1 L 687.9,73.1 L 693.6,72.3 L 719.0,61.4 L 714.9,71.3 L 709.7,71.0 L 711.1,75.3 L 741.7,100.3 L 777.3,159.2 L 788.8,183.0 L 790.6,183.5 L 791.0,180.8 L 794.0,178.4 L 798.5,177.3 L 799.1,169.4 L 805.4,165.8 L 808.6,166.2 L 810.5,169.2 L 814.1,169.2 L 812.9,176.6 L 819.9,177.0 L 821.6,184.1 L 844.4,184.5 L 850.4,179.1 L 856.1,178.9 L 859.2,175.9 L 863.6,175.7 L 876.6,183.0 L 881.8,191.4 L 883.6,199.1 L 885.0,200.7 L 891.3,202.0 L 899.8,206.6 L 900.1,212.2 L 905.2,221.4 L 926.2,225.3 L 937.2,216.1 L 938.4,218.8 L 935.8,221.6 L 936.1,223.2 L 940.2,225.6 L 944.4,232.3 L 949.6,234.7 L 951.6,239.0 L 945.5,238.2 L 940.1,240.2 L 938.4,243.8 L 938.1,251.9 L 934.4,257.4 L 916.7,262.2 L 911.7,277.8 L 914.6,299.7 L 910.8,306.0 L 905.2,306.9 L 895.3,313.7 L 892.6,309.0 L 878.2,309.1 L 857.7,301.2 L 856.3,302.0 L 855.1,309.2 L 840.5,354.7 L 840.7,357.2 L 847.1,360.4 L 847.3,364.7 L 845.1,370.3 L 839.4,367.2 L 832.3,369.1 L 828.8,366.9 L 826.7,362.8 L 808.1,370.1 L 790.4,374.2 L 786.3,378.3 L 789.1,381.1 L 794.8,380.8 L 799.8,383.9 L 797.6,385.8 L 797.0,389.3 L 797.0,404.3 L 803.6,422.0 L 804.7,426.6 L 803.9,430.4 L 806.6,435.4 L 805.8,437.3 L 802.8,436.5 L 797.8,439.3 L 797.6,441.6 L 801.1,444.9 L 794.7,447.4 L 793.6,449.5 L 792.7,453.1 L 794.9,466.1 L 793.8,467.6 L 787.4,460.2 L 776.4,457.8 L 769.7,448.2 L 764.4,448.2 L 756.4,445.2 L 727.8,443.6 L 722.3,441.6 L 711.7,443.4 L 696.9,442.8 L 692.3,446.9 L 686.3,446.1 L 674.2,441.4 L 660.7,432.8 L 654.9,434.3 L 646.2,440.6 L 643.2,454.2 L 644.8,460.3 L 617.8,448.8 L 606.4,446.6 L 595.2,449.6 L 590.0,456.1 L 587.1,462.6 L 588.3,465.6 Z');
+        kzBg.setAttribute('fill', 'rgba(2, 132, 199, 0.03)');
+        kzBg.setAttribute('stroke', 'none');
+        svg.appendChild(kzBg);
 
         // Network connection lines from Almaty
         const almatyCoords = kzCities["г. Алматы"];
@@ -3284,10 +3555,11 @@
           circle.setAttribute('filter', 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))');
           g.appendChild(circle);
 
-          // Text Label
+          // Text Label with anti-collision offsets
           const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-          label.setAttribute('x', '12');
-          label.setAttribute('y', '4');
+          label.setAttribute('x', c.dx || '12');
+          label.setAttribute('y', c.dy || '4');
+          if (c.anchor) label.setAttribute('text-anchor', c.anchor);
           label.textContent = `${c.name} (${c.count})`;
           g.appendChild(label);
 
